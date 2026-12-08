@@ -35,7 +35,8 @@ all: report.html
 # ---- Install package dependencies ------------------------------------------
 .PHONY: install
 install:
-	Rscript -e "renv::restore(prompt = FALSE)"
+	$(RSCRIPT) -e "renv::restore(prompt = FALSE)"
+
 
 # ---- Table 1 and Table 2 (hannah) ------------------------------------------
 output/table1.rds: code/01_table1.R $(DATA)

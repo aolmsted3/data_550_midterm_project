@@ -14,6 +14,7 @@ Run all commands from the repository root.
 
 | Command | What it does |
 |----|----|
+| `make install` | Performs renv::restore() to load all required packages. |
 | `make stratified` | Runs the parameterized stratified mortality analysis (`code/stratified_analysis.R`) and writes `output/stratified_table.rds` and `output/stratified_forest.png`. |
 | `make report.html` | Renders `report.Rmd` to `report.html`. |
 | `make clean` | Deletes the generated stratified outputs and `report.html`. |

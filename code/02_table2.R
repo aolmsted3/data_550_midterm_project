@@ -7,6 +7,7 @@ here::i_am("code/02_table2.R")
 
 library(tidyverse)
 library(gtsummary)
+library(broom.helpers)
 
 # Load data
 f75 <- read_csv(
