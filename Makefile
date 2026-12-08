@@ -1,5 +1,6 @@
 # Build the project from the repository root with `make`.
 #
+#   make install			install necessary dependencies
 #   make stratified   run the parameterized stratified analysis
 #   make              build everything and render report.html
 #   make report.html  render the full report
@@ -31,6 +32,11 @@ DATA = data/f75_interim.csv
 
 all: report.html
 
+# ---- Install package dependencies ------------------------------------------
+.PHONY: install
+install:
+	Rscript -e "renv::restore(prompt = FALSE)"
+
 # ---- Table 1 and Table 2 (hannah) ------------------------------------------
 output/table1.rds: code/01_table1.R $(DATA)
 	$(RSCRIPT) code/01_table1.R
@@ -45,11 +51,6 @@ output/stratified_table.rds output/stratified_forest.png &: \
 	$(RSCRIPT) code/stratified_analysis.R
 
 stratified: output/stratified_table.rds output/stratified_forest.png
-
-# ---- Other analysis scripts ------------------------------------------------
-# Add rules here as teammates add scripts to code/, for example:
-#   output/table1.rds: code/make_table1.R $(DATA)
-#       $(RSCRIPT) code/make_table1.R
 
 # ---- Report ---------------------------------------------------------------
 # Add each teammate's outputs to the prerequisites as they are created.
